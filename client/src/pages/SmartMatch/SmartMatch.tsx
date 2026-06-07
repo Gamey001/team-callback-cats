@@ -149,9 +149,7 @@ const SmartMatch: FC = () => {
 
               {pet.analysis && (
                 <>
-                  {pet.analysis.summary && (
-                    <Typography style={{ marginTop: 12 }}>{pet.analysis.summary}</Typography>
-                  )}
+                  {pet.analysis.summary && <Typography style={{ marginTop: 12 }}>{pet.analysis.summary}</Typography>}
                   {pet.analysis.careRequirements?.length ? (
                     <>
                       <Typography className={classes.sectionTitle}>Care needs</Typography>

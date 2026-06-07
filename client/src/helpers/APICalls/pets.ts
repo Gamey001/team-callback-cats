@@ -37,7 +37,5 @@ export const getPets = async (): Promise<PetApiData> => {
 };
 
 export const getMatches = async (petId: string): Promise<PetApiData> => {
-  return fetch(`/pets/${petId}/matches`, { method: 'GET', credentials: 'include' })
-    .then(handle)
-    .catch(fail);
+  return fetch(`/pets/${petId}/matches`, { method: 'GET', credentials: 'include' }).then(handle).catch(fail);
 };

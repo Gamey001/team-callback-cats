@@ -146,14 +146,10 @@ const CheckIns: FC = () => {
       ) : (
         checkIns.map((c) => (
           <Card key={c._id} className={classes.reportCard}>
-            {c.createdAt && (
-              <Typography className={classes.date}>{new Date(c.createdAt).toLocaleString()}</Typography>
-            )}
+            {c.createdAt && <Typography className={classes.date}>{new Date(c.createdAt).toLocaleString()}</Typography>}
             {c.aiReport ? (
               <>
-                {c.aiReport.mood && (
-                  <Typography className={classes.mood}>Mood: {c.aiReport.mood}</Typography>
-                )}
+                {c.aiReport.mood && <Typography className={classes.mood}>Mood: {c.aiReport.mood}</Typography>}
                 {c.aiReport.summary && <Typography style={{ marginTop: 6 }}>{c.aiReport.summary}</Typography>}
                 {c.aiReport.activities?.length ? (
                   <Typography style={{ marginTop: 6 }}>
