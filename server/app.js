@@ -13,10 +13,14 @@ const userRouter = require("./routes/user");
 const requestRouter = require("./routes/request");
 const profileRouter = require("./routes/profile");
 const uploadRouter = require("./routes/upload");
+const petRouter = require("./routes/pet");
+const checkInRouter = require("./routes/checkin");
+const { seedDemoData } = require("./utils/seed");
 
 const { json, urlencoded } = express;
 
-connectDB();
+// Connect to the database, then seed the demo owner/sitter accounts on startup.
+connectDB().then(seedDemoData);
 const app = express();
 const server = http.createServer(app);
 
@@ -48,12 +52,16 @@ app.use("/users", userRouter);
 app.use("/requests", requestRouter);
 app.use("/profile", profileRouter);
 app.use("/upload", uploadRouter);
+app.use("/pets", petRouter);
+app.use("/checkins", checkInRouter);
 
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "/client/build")));
+  // The React build lives in client/build, a sibling of the server directory.
+  const clientBuild = path.resolve(__dirname, "..", "client", "build");
+  app.use(express.static(clientBuild));
 
   app.get("*", (req, res) =>
-    res.sendFile(path.resolve(__dirname), "client", "build", "index.html")
+    res.sendFile(path.join(clientBuild, "index.html"))
   );
 } else {
   app.get("/", (req, res) => {

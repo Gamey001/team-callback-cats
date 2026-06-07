@@ -40,6 +40,12 @@ const MemberLinks: FC = () => {
       >
         {role === 'owner' ? 'My Sitters' : 'My Jobs'}
       </ListItem>
+      <ListItem component={Link} className={classes.memberLinkItem} to="/smart-match">
+        Smart Match
+      </ListItem>
+      <ListItem component={Link} className={classes.memberLinkItem} to="/check-ins">
+        Check-ins
+      </ListItem>
       <ListItem component={Link} className={classes.memberLinkItem} to="/messages">
         Messages
       </ListItem>

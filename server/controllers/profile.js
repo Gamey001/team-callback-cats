@@ -1,64 +1,84 @@
 const User = require("../models/User");
 const asyncHandler = require("express-async-handler");
 
+// Fields a user is allowed to update on their own profile.
+const UPDATABLE_FIELDS = [
+  "firstName",
+  "lastName",
+  "location",
+  "phoneNumber",
+  "profilePic",
+  "gender",
+  "description",
+  "available",
+  "availabilityDate",
+  "availabilityHour",
+];
+
+const serializeUser = (user) => ({
+  id: user._id,
+  username: user.username,
+  email: user.email,
+  firstName: user.firstName,
+  lastName: user.lastName,
+  location: user.location,
+  phoneNumber: user.phoneNumber,
+  profilePic: user.profilePic,
+  gender: user.gender,
+  description: user.description,
+  available: user.available,
+  availabilityDate: user.availabilityDate,
+  availabilityHour: user.availabilityHour,
+});
+
 // @route PATCH /profile
-// @desc get a profile, id in req.body
+// @desc Update the logged-in user's profile
 // @access Private
 exports.updateProfile = asyncHandler(async (req, res) => {
-    const id  = req.user.id;
+  const id = req.user.id;
 
-    User.findByIdAndUpdate(
-      id,
-      {
-        $set: {
-          profilePic: req.body.profilePic,
-        },
-      }, 
-      function(err, res) {
-        if(err){
-            console.log('Error: ', err);
-        }
-        else {
-          console.log('Response: ', res.profilePic);
-        }
-    })
-})
-
-// @route GET /profile/:id
-// @desc update a profile with the given ID and parameters
-// @access Private
-exports.getProfile = asyncHandler(async (req, res, next) => {
-    const id = req.user.id;
-
-    const user = await User.findById({ id });
-
-    User.findById(id, function (err, user) {
-    if (err){
-        res.status(204);
+  // Only copy whitelisted fields that were actually provided.
+  const updates = {};
+  UPDATABLE_FIELDS.forEach((field) => {
+    if (req.body[field] !== undefined) {
+      updates[field] = req.body[field];
     }
-    else{
-        res.status(200).json({
-          user: {
-          id: user._id,
-          username: user.username,
-          email: user.email,
-          location: user.location,
-          phoneNumber: user.phoneNumber,
-          profilePic: user.profilePic,
-          description: user.description
-          }
-        });
-    }
-  })
-})
+  });
+
+  const user = await User.findByIdAndUpdate(
+    id,
+    { $set: updates },
+    { new: true, runValidators: true }
+  );
+
+  if (!user) {
+    res.status(404);
+    throw new Error("User not found");
+  }
+
+  res.status(200).json({ user: serializeUser(user) });
+});
 
 // @route GET /profile
-// @desc update a profile with the given ID and parameters
+// @desc Get the logged-in user's profile
 // @access Private
-exports.getAllProfiles = asyncHandler(async (req, res, next) => {
+exports.getProfile = asyncHandler(async (req, res) => {
+  const id = req.user.id;
 
-     User.find({}, '-password', function (err, users) {
-       res.status(200).json(users);
-  });
-}) 
+  const user = await User.findById(id);
 
+  if (!user) {
+    res.status(404);
+    throw new Error("User not found");
+  }
+
+  res.status(200).json({ user: serializeUser(user) });
+});
+
+// @route GET /profile/all
+// @desc Get all profiles (sitters list)
+// @access Private
+exports.getAllProfiles = asyncHandler(async (req, res) => {
+  const users = await User.find({}, "-password");
+  res.status(200).json({ users: users.map(serializeUser) });
+});

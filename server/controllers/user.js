@@ -7,17 +7,15 @@ const asyncHandler = require("express-async-handler");
 exports.searchUsers = asyncHandler(async (req, res, next) => {
   const searchString = req.query.search;
 
-  let users;
-  if (searchString) {
-    users = await User.find({
-      username: { $regex: searchString, $options: "i" }
-    });
-  }
+  // Empty search returns everyone except the requester; otherwise filter by username.
+  const query = searchString
+    ? { username: { $regex: searchString, $options: "i" } }
+    : {};
 
-  if (!users) {
-    res.status(404);
-    throw new Error("No users found in search");
-  }
+  const users = await User.find({
+    ...query,
+    _id: { $ne: req.user.id },
+  }).select("-password");
 
   res.status(200).json({ users: users });
 });

@@ -10,12 +10,30 @@ const useStyles = makeStyles(() => ({
       fontWeight: 'bolder',
     },
   },
-  logo: {
-    width: '200px',
-    position: 'absolute',
-    top: '50%',
-    left: '2rem',
-    transform: 'translateY(-50%)',
+  brand: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '.5rem',
+    fontWeight: 800,
+    letterSpacing: '.5px',
+    cursor: 'pointer',
+    userSelect: 'none',
+    transition: 'transform .2s ease',
+    '&:hover': {
+      transform: 'scale(1.04)',
+    },
+  },
+  brandIcon: {
+    fontSize: '1.6rem',
+    lineHeight: 1,
+    filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.15))',
+  },
+  brandText: {
+    background: 'linear-gradient(90deg, #ed4740 0%, #ff8a5c 100%)',
+    WebkitBackgroundClip: 'text',
+    backgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    color: '#ed4740',
   },
   publicLinks: {
     display: 'flex',

@@ -5,7 +5,7 @@ import { useLoginAndSignup } from '../../helpers/LoginAndSignup/useLoginAndSignu
 import AuthLink from '../../components/AuthLink/AuthLink';
 
 export default function Login(): JSX.Element {
-  const { loginHandleSubmit, logInAsDemoUser } = useLoginAndSignup();
+  const { loginHandleSubmit, logInAsDemo } = useLoginAndSignup();
   const classes = useStyles();
 
   return (
@@ -24,9 +24,14 @@ export default function Login(): JSX.Element {
             <LoginForm handleSubmit={loginHandleSubmit} />
           </Box>
           <Box className={classes.demoLoginContainer}>
-            <Button onClick={logInAsDemoUser} size="small" variant="contained" color="secondary">
-              {'LOGIN WITH DEMO USER'}
-            </Button>
+            <Box display="flex" style={{ gap: 8 }}>
+              <Button onClick={() => logInAsDemo('owner')} size="small" variant="contained" color="secondary">
+                {'OWNER DEMO LOGIN'}
+              </Button>
+              <Button onClick={() => logInAsDemo('sitter')} size="small" variant="contained" color="primary">
+                {'SITTER DEMO LOGIN'}
+              </Button>
+            </Box>
             <AuthLink linkTo="/signup" asideText="Don't have an account?" btnText="Create account" />
           </Box>
           <Box p={1} alignSelf="center" />

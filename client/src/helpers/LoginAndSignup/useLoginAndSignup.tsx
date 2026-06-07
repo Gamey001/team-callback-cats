@@ -4,7 +4,6 @@ import register from '../APICalls/register';
 import { useAuth } from '../../context/useAuthContext';
 import { useSnackBar } from '../../context/useSnackbarContext';
 import { useCallback } from 'react';
-import { useHistory } from 'react-router-dom';
 
 interface returnType {
   loginHandleSubmit: (
@@ -40,13 +39,18 @@ interface returnType {
       username: string;
     }>,
   ) => void;
-  logInAsDemoUser: () => void;
+  logInAsDemo: (role: 'owner' | 'sitter') => void;
 }
+
+// Must match the demo credentials seeded in server/utils/seed.js
+const DEMO_CREDENTIALS = {
+  owner: { email: 'demo.owner@smartsitter.app', password: 'demo123456' },
+  sitter: { email: 'demo.sitter@smartsitter.app', password: 'demo123456' },
+};
 
 export function useLoginAndSignup(): returnType {
   const { updateLoginContext } = useAuth();
   const { updateSnackBarMessage } = useSnackBar();
-  const history = useHistory();
 
   const loginHandleSubmit = (
     { email, password }: { email: string; password: string },
@@ -89,25 +93,23 @@ export function useLoginAndSignup(): returnType {
     });
   };
 
-  const logInAsDemoUser = useCallback(() => {
-    const demoUser = {
-      demoEmail: 'demoUser12@demo.com',
-      demoPassword: 'password',
-    };
-    const { demoEmail, demoPassword } = demoUser;
-    login(demoEmail, demoPassword).then((data) => {
-      if (data.error) {
-        updateSnackBarMessage(data.error.message);
-      } else if (data.success) {
-        updateLoginContext(data.success);
-      } else {
-        // should not get here from backend but this catch is for an unknown issue
-        console.error({ data });
-        updateSnackBarMessage('An unexpected error occurred. Please try again');
-      }
-    });
-    history.push('/dashboard');
-  }, [history, updateSnackBarMessage, updateLoginContext]);
+  const logInAsDemo = useCallback(
+    (role: 'owner' | 'sitter') => {
+      const { email, password } = DEMO_CREDENTIALS[role];
+      login(email, password).then((data) => {
+        if (data.error) {
+          updateSnackBarMessage(data.error.message);
+        } else if (data.success) {
+          updateLoginContext(data.success);
+        } else {
+          // should not get here from backend but this catch is for an unknown issue
+          console.error({ data });
+          updateSnackBarMessage('An unexpected error occurred. Please try again');
+        }
+      });
+    },
+    [updateSnackBarMessage, updateLoginContext],
+  );
 
-  return { loginHandleSubmit, signupHandleSubmit, logInAsDemoUser };
+  return { loginHandleSubmit, signupHandleSubmit, logInAsDemo };
 }

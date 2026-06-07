@@ -11,6 +11,6 @@ router.route("/").patch(protect, updateProfile);
 
 router.route("/").get(protect, getProfile);
 
-router.route("/").get(protect, getAllProfiles);
+router.route("/all").get(protect, getAllProfiles);
 
 module.exports = router;

@@ -6,7 +6,7 @@ import AuthLink from '../../components/AuthLink/AuthLink';
 
 export default function Register(): JSX.Element {
   const classes = useStyles();
-  const { signupHandleSubmit, logInAsDemoUser } = useLoginAndSignup();
+  const { signupHandleSubmit, logInAsDemo } = useLoginAndSignup();
 
   return (
     <Grid container component="main" className={classes.root}>
@@ -24,9 +24,14 @@ export default function Register(): JSX.Element {
             <SignUpForm handleSubmit={signupHandleSubmit} />
           </Box>
           <Box className={classes.demoLoginContainer}>
-            <Button onClick={logInAsDemoUser} size="small" variant="contained" color="secondary">
-              {'LOGIN WITH DEMO USER'}
-            </Button>
+            <Box display="flex" style={{ gap: 8 }}>
+              <Button onClick={() => logInAsDemo('owner')} size="small" variant="contained" color="secondary">
+                {'OWNER DEMO LOGIN'}
+              </Button>
+              <Button onClick={() => logInAsDemo('sitter')} size="small" variant="contained" color="primary">
+                {'SITTER DEMO LOGIN'}
+              </Button>
+            </Box>
             <AuthLink linkTo="/login" asideText="Already a member?" btnText="Login" />
           </Box>
           <Box p={1} alignSelf="center" />

@@ -43,4 +43,20 @@ router.route('/profile-image').post(upload.single('profileImage'), (req, res) =>
     }
 });
 
+// Pet Image Upload (single) -> returns { url }
+router.route('/pet-image').post(upload.single('petImage'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ error: 'No image uploaded (use field "petImage", jpg/png only)' });
+    }
+    res.status(200).json({ url: req.file.location });
+});
+
+// Check-in Images Upload (up to 4) -> returns { urls: [] }
+router.route('/checkin-images').post(upload.array('checkinImages', 4), (req, res) => {
+    if (!req.files || req.files.length === 0) {
+        return res.status(400).json({ error: 'No images uploaded (use field "checkinImages", jpg/png only)' });
+    }
+    res.status(200).json({ urls: req.files.map((f) => f.location) });
+});
+
 module.exports = router;

@@ -11,6 +11,8 @@ import Sitters from './pages/Sitters/Sitters';
 import Messages from './pages/Messages/Messages';
 import Profile from './pages/Profile/Profile';
 import Listings from './pages/Listings/Listings';
+import SmartMatch from './pages/SmartMatch/SmartMatch';
+import CheckIns from './pages/CheckIns/CheckIns';
 import { AuthProvider } from './context/useAuthContext';
 import { SocketProvider } from './context/useSocketContext';
 import { SnackBarProvider } from './context/useSnackbarContext';
@@ -43,6 +45,12 @@ function App(): JSX.Element {
                 </ProtectedRoute>
                 <ProtectedRoute exact path="/messages">
                   <Messages />
+                </ProtectedRoute>
+                <ProtectedRoute exact path="/smart-match">
+                  <SmartMatch />
+                </ProtectedRoute>
+                <ProtectedRoute exact path="/check-ins">
+                  <CheckIns />
                 </ProtectedRoute>
                 <ProtectedRoute exact path="/profile">
                   <Profile />
